@@ -14,13 +14,22 @@ export const Breadcrumbs = ({ breadcrumbs }: BreadcrumbsProps) => {
     <nav aria-label="breadcrumbs">
       <ul className="breadcrumbs">
         {breadcrumbs.map((breadcrumb, index) => {
+          const isLastItem = index + 1 === breadcrumbs.length;
+
           return (
-            <li className="breadcrumb">
+            <li key={breadcrumb.name.replace(/\s/g, "")} className="breadcrumb">
               {index > 0 ? <p aria-hidden={true}>/</p> : null}
               {breadcrumb.location ? (
-                <a href={breadcrumb.location}>{breadcrumb.name}</a>
+                <a
+                  aria-current={isLastItem ? "location" : undefined}
+                  href={breadcrumb.location}
+                >
+                  {breadcrumb.name}
+                </a>
               ) : (
-                <p>{breadcrumb.name}</p>
+                <p aria-current={isLastItem ? "location" : undefined}>
+                  {breadcrumb.name}
+                </p>
               )}
             </li>
           );

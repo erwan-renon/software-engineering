@@ -6,14 +6,28 @@
   padding-top: 8px;
   padding-bottom: 8px;
   display: flex;
-  flex-direction: row;
   align-items: center;
   gap: 16px;
+}
+
+.appHeaderLarge {
+  flex-direction: row;
+}
+
+.appHeaderSmall {
+  flex-direction: column;
 }
 
 .appHeaderLink {
   color: var(--background);
   padding: 8px;
+}
+
+.appHeaderSelectedLink {
+  margin: -2px;
+  border-width: 2px;
+  border-color: var(--emphasis-background);
+  border-style: solid;
 }
 
 .appHeaderLink:hover,
@@ -28,9 +42,58 @@
   gap: 16px;
 }
 
-.appHeaderSelectedLink {
-  margin: -2px;
-  border-width: 2px;
-  border-color: var(--emphasis-background);
-  border-style: solid;
+.appHeaderLinksSmall {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.appHeaderLinkItemSmall {
+  opacity: 0;
+  transform: translateY(-16px);
+  animation: fade-in-down 300ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.appHeaderLinkItemSmall1 {
+  animation-delay: 0ms;
+}
+
+.appHeaderLinkItemSmall2 {
+  animation-delay: 50ms;
+}
+
+.appHeaderLinkItemSmall3 {
+  animation-delay: 100ms;
+}
+
+@keyframes fade-in-down {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .appHeaderLinkItemSmall {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.appHeaderButton {
+  width: calc(100% - 16px);
+}
+
+.appHeaderButtonExpanded {
+  background-color: var(--emphasis-background);
+  color: var(--text-small);
+}
+
+.appHeaderButton:hover,
+.appHeaderButton:focus {
+  outline: var(--emphasis-background);
+  outline-width: 4px;
+  outline-offset: 4px;
+  outline-style: solid;
 }

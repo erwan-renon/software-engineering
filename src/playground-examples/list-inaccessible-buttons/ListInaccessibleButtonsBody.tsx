@@ -10,21 +10,30 @@ export const ListInaccessibleButtonsBody = () => {
       </div>
 
       <ul className="cardList">
-        <li className="card displayFlex flexDirectionRow justifyContentSpaceBetween alignItemsCenter gap2">
+        <li
+          key="item1"
+          className="card displayFlex flexDirectionRow justifyContentSpaceBetween alignItemsCenter gap2"
+        >
           <div>
             <h2>Item 1</h2>
             <p>Item 1 description</p>
           </div>
           <button>Delete</button>
         </li>
-        <li className="card displayFlex flexDirectionRow justifyContentSpaceBetween alignItemsCenter gap2">
+        <li
+          key="item2"
+          className="card displayFlex flexDirectionRow justifyContentSpaceBetween alignItemsCenter gap2"
+        >
           <div>
             <h2>Item 2</h2>
             <p>Item 2 description</p>
           </div>
           <button>Delete</button>
         </li>
-        <li className="card displayFlex flexDirectionRow justifyContentSpaceBetween alignItemsCenter gap2">
+        <li
+          key="item3"
+          className="card displayFlex flexDirectionRow justifyContentSpaceBetween alignItemsCenter gap2"
+        >
           <div>
             <h2>Item 3</h2>
             <p>Item 3 description</p>
