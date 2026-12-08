@@ -1,43 +1,51 @@
-import { HeaderNavLink } from "features/header/HeaderNavLink";
 import "/features/header/header.css";
-import { useMatch } from "react-router-dom";
+import { useWindowWidth } from "common/utils/useWindowWidth";
+import { useState } from "react";
+import { HeaderNavLinkItems } from "features/header/HeaderNavLinkItems";
 
 export const Header = () => {
-  const matchesArticles = useMatch("/articles/*");
-  const matchesPlayground = useMatch("/playground/*");
-  const matchesSettings = useMatch("/settings/*");
+  const windowWidth = useWindowWidth();
+
+  const [isMenuExpanded, setIsMenuExpanded] = useState(false);
 
   return (
-    <header className="appHeader">
-      <p>
-        Erwan Renon
-        <br /> Software Engineering
-      </p>
-      <nav>
-        <ul className="appHeaderLinks">
-          <li>
-            <HeaderNavLink
-              content="Articles"
-              href="/articles"
-              isMatch={!!matchesArticles}
-            />
-          </li>
-          <li>
-            <HeaderNavLink
-              content="Playground"
-              href="/playground"
-              isMatch={!!matchesPlayground}
-            />
-          </li>
-          <li>
-            <HeaderNavLink
-              content="Settings"
-              href="/settings"
-              isMatch={!!matchesSettings}
-            />
-          </li>
-        </ul>
-      </nav>
-    </header>
+    <>
+      {windowWidth > 600 ? (
+        <header className="appHeader appHeaderLarge">
+          <p>
+            Erwan Renon
+            <br /> Software Engineering
+          </p>
+          <nav>
+            <ul className="appHeaderLinks">
+              <HeaderNavLinkItems />
+            </ul>
+          </nav>
+        </header>
+      ) : (
+        <header>
+          <div className="appHeader appHeaderSmall">
+            <p>Erwan Renon Software Engineering</p>
+          </div>
+          <button
+            aria-expanded={isMenuExpanded ? "true" : "false"}
+            className={`appHeaderButton${isMenuExpanded ? " appHeaderButtonExpanded" : ""}`}
+            onClick={() => {
+              setIsMenuExpanded(!isMenuExpanded);
+            }}
+          >
+            {isMenuExpanded ? "▾ " : "▸ "}
+            {"Menu"}
+          </button>
+          {isMenuExpanded ? (
+            <div className="appHeader appHeaderSmall">
+              <ul className="appHeaderLinks appHeaderLinksSmall marginTop1 marginBottom1">
+                <HeaderNavLinkItems />
+              </ul>
+            </div>
+          ) : null}
+        </header>
+      )}
+    </>
   );
 };

@@ -17,7 +17,7 @@
 }
 
 .themeWrapper {
-  max-width: 100vw;
+  max-width: 100%;
   min-height: 100svh;
 }
 
@@ -160,7 +160,8 @@ button {
   color: var(--background);
   padding: 8px;
   font-size: 18px;
-  min-height: 24px;
+  min-height: 48px;
+  margin: 8px;
   border-style: none;
   outline: none;
 }
@@ -168,8 +169,8 @@ button {
 button:hover,
 button:focus {
   outline: var(--accent);
-  outline-width: 3px;
-  outline-offset: 3px;
+  outline-width: 4px;
+  outline-offset: 4px;
   outline-style: solid;
 }
 

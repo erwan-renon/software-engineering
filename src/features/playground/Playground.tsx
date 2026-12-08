@@ -1,6 +1,7 @@
 import { ListCard } from "components/ListCard";
 import { MainPage } from "components/main-page/MainPage";
 import { PlaygroundExamples } from "playground-examples/PlaygroundExamples";
+import React from "react";
 
 export const Playground = () => {
   return (
@@ -9,10 +10,12 @@ export const Playground = () => {
       <ul className="cardList">
         {PlaygroundExamples.toReversed().map((playgroundExample) => {
           return (
-            <ListCard
-              document={playgroundExample}
-              headingHref={`/playground/${playgroundExample.id}`}
-            />
+            <React.Fragment key={playgroundExample.id}>
+              <ListCard
+                document={playgroundExample}
+                headingHref={`/playground/${playgroundExample.id}`}
+              />
+            </React.Fragment>
           );
         })}
       </ul>

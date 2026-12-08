@@ -18,8 +18,16 @@
   gap: 16px;
 }
 
+.marginBottom1 {
+  margin-bottom: 8px;
+}
+
 .marginBottom2 {
   margin-bottom: 16px;
+}
+
+.marginTop1 {
+  margin-top: 8px;
 }
 
 .padding3 {
